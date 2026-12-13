@@ -1,5 +1,7 @@
 # GRIP-EMS Actionbar Overrides
 
+> **Mouse Click Fix (`Visuals.lua`):** Fixed an issue where left-clicking an overridden action bar button would advance sequence steps without casting spells (or fail to trigger on WoW `12.0.7+` / Midnight) due to chained `clickbutton` delegation. The overlay frame now inherits `SecureHandlerBaseTemplate` and uses `WrapScript` with `type1 = "macro"` to execute the sequence step directly on mouse click.
+
 ## Skyriding context
 
 Skyriding is handled as its own action-bar context, like a Druid form bar. Assign a sequence directly to a visible skyriding slot; the assignment remains separate from the same button on the normal bar and routes directly to the compiled GRIP-EMS sequence button.
